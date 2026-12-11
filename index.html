@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edf7f6">
+  <title>Daily Water</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header container">
+      <a class="brand" href="index.html" aria-label="Daily Water home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5C9.4 6.2 5.5 10 5.5 14.3a6.5 6.5 0 0 0 13 0C18.5 10 14.6 6.2 12 2.5Z" fill="currentColor"/><path d="M9 15.1c.2 1.6 1.2 2.5 2.8 2.8" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </span>
+        <span>daily<span class="brand-accent">water</span><span class="brand-period">.</span></span>
+      </a>
+      <div class="header-note"><span class="header-dot"></span> A LITTLE BETTER EVERY DAY</div>
+    </header>
+
+    <main class="container">
+      <div class="tracker row g-0">
+        <section class="intro col-lg-5">
+          <div class="intro-top">
+            <div class="eyebrow"><span class="eyebrow-line"></span> YOUR DAILY WATER TRACKER</div>
+            <h1>Make room<br>for <em>water.</em></h1>
+            <p class="intro-copy">A little water goes a long way. Keep track of every glass, one sip at a time.</p>
+          </div>
+          <div class="intro-bottom">
+            <div class="small-sparkle" aria-hidden="true">✳</div>
+            <p>Small sips.<br><strong>Good things.</strong></p>
+          </div>
+          <span class="intro-orbit orbit-one" aria-hidden="true"></span>
+          <span class="intro-orbit orbit-two" aria-hidden="true"></span>
+        </section>
+
+        <section class="dashboard col-lg-7" aria-labelledby="today-heading">
+          <div class="dashboard-heading">
+            <div>
+              <div class="section-kicker">YOUR INTAKE</div>
+              <h2 id="today-heading">Today’s water</h2>
+            </div>
+            <div class="date-pill"><span aria-hidden="true">◷</span> <time id="today-date"></time></div>
+          </div>
+
+          <div class="water-display">
+            <div class="glass-area" aria-hidden="true">
+              <div class="glass-shadow"></div>
+              <div class="glass">
+                <div class="glass-water" id="glass-water"></div>
+                <div class="glass-shine"></div>
+                <div class="glass-ticks"><span></span><span></span><span></span><span></span></div>
+              </div>
+              <span class="glass-bubble bubble-one"></span>
+              <span class="glass-bubble bubble-two"></span>
+              <span class="glass-bubble bubble-three"></span>
+            </div>
+            <div class="water-total">
+              <span class="total-label">YOU’VE HAD</span>
+              <div class="amount-line" aria-live="polite" aria-atomic="true">
+                <span id="amount">0</span><span class="unit">oz</span>
+              </div>
+              <p id="water-message">Your first glass is waiting.</p>
+              <span class="water-reference">Glass illustration fills at 64 oz.</span>
+            </div>
+          </div>
+
+          <div class="controls">
+            <div class="controls-heading">
+              <div>
+                <div class="section-kicker">LOG YOUR WATER</div>
+                <p>Adjust by one glass <span>(8 oz)</span></p>
+              </div>
+            </div>
+            <div class="button-row">
+              <button id="decrement" type="button" class="btn btn-remove" aria-label="Remove 8 ounces">
+                <span class="button-icon" aria-hidden="true">−</span><span>Remove <span class="button-amount">8 oz</span></span>
+              </button>
+              <button id="increment" type="button" class="btn btn-add" aria-label="Add 8 ounces">
+                <span class="button-icon" aria-hidden="true">+</span><span>Add water <span class="button-amount">· 8 oz</span></span>
+                <span class="button-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+            <p class="save-note" id="save-note" role="status">Connecting to the database…</p>
+            <button type="button" class="btn btn-link retry-button" id="retry" hidden>Retry connection</button>
+          </div>
+        </section>
+      </div>
+      <footer class="page-footer"><span>MADE FOR YOUR EVERYDAY</span><span>ONE GLASS AT A TIME <span class="footer-drop">♥</span></span></footer>
+    </main>
+  </div>
+</body>
+</html>
