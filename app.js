@@ -4,8 +4,10 @@ const STORAGE_KEY = "daily-water-intake";
 const GLASS_OUNCES = 8;
 const MAX_OUNCES = 2147483647;
 const VISUAL_REFERENCE_OUNCES = 64;
+const MILLILITERS_PER_OUNCE = 29.5735;
 
 const amountElement = document.getElementById("amount");
+const amountMlElement = document.getElementById("amount-ml");
 const dateElement = document.getElementById("today-date");
 const glassWater = document.getElementById("glass-water");
 const messageElement = document.getElementById("water-message");
@@ -36,6 +38,7 @@ function render() {
   const [year, month, day] = currentDate.split("-").map(Number);
   dateElement.textContent = new Date(year, month - 1, day).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
   amountElement.textContent = loaded ? ounces.toLocaleString() : "—";
+  amountMlElement.textContent = loaded ? Math.round(ounces * MILLILITERS_PER_OUNCE).toLocaleString() : "—";
   glassWater.style.height = `${loaded ? Math.min(ounces / VISUAL_REFERENCE_OUNCES, 1) * 100 : 0}%`;
   decrementButton.disabled = busy || !loaded || ounces === 0;
   incrementButton.disabled = busy || !loaded || ounces > MAX_OUNCES - GLASS_OUNCES;
