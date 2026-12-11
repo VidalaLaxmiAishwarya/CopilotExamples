@@ -14,6 +14,9 @@ button:focus-visible, a:focus-visible { outline: 3px solid #eeac59 !important; o
 .page-shell { min-height: 100vh; padding: 0 24px; }
 .container { max-width: 1184px; padding-left: 0; padding-right: 0; }
 .site-header { height: 110px; display: flex; align-items: center; justify-content: space-between; }
+.header-actions { display: flex; align-items: center; gap: 24px; }
+.theme-toggle { padding: 8px 12px; border: 1px solid #c8dfdb; border-radius: 30px; color: var(--ink); background: transparent; font-size: 12px; font-weight: 700; }
+.theme-toggle:hover { background: #dcefeb; }
 .brand { display: inline-flex; gap: 9px; align-items: center; color: var(--ink); text-decoration: none; font-family: Outfit, sans-serif; font-size: 23px; font-weight: 700; letter-spacing: -1.2px; }
 .brand:hover { color: var(--ink); }
 .brand-mark { width: 31px; height: 31px; display: grid; place-items: center; color: var(--teal); }
@@ -84,6 +87,31 @@ h2 { margin: 10px 0 0; font-size: 28px; font-weight: 600; letter-spacing: -.8px;
 .retry-button[hidden] { display: none; }
 .page-footer { display: flex; justify-content: space-between; padding: 29px 0 45px; font-size: 9px; }
 .footer-drop { margin-left: 5px; color: #6bbdac; }
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e2f4f1;
+  --canvas: #102a2e;
+  --white: #19383b;
+}
+[data-theme="dark"] .theme-toggle { border-color: #527a78; }
+[data-theme="dark"] .theme-toggle:hover { background: #294d4e; }
+[data-theme="dark"] .brand-mark { color: #7fd8c7; }
+[data-theme="dark"] .header-note, [data-theme="dark"] .page-footer { color: #a4c4bf; }
+[data-theme="dark"] .tracker { box-shadow: 0 20px 70px rgba(0, 0, 0, .25); }
+[data-theme="dark"] .intro { background: #075d62; }
+[data-theme="dark"] .section-kicker, [data-theme="dark"] .total-label { color: #a1c9c1; }
+[data-theme="dark"] .date-pill { color: #c3ded9; border-color: #426562; background: #234749; }
+[data-theme="dark"] .date-pill span { color: #83d6c5; }
+[data-theme="dark"] .glass { background: #315c5a; border-color: #9ed5cf; }
+[data-theme="dark"] .glass-shadow { background: #102a2e; }
+[data-theme="dark"] .unit, [data-theme="dark"] .water-total p, [data-theme="dark"] .water-reference,
+[data-theme="dark"] .controls-heading p span, [data-theme="dark"] .save-note { color: #b6d2cc; }
+[data-theme="dark"] .controls { border-color: #426562; }
+[data-theme="dark"] .btn-remove { color: #c1e3dc; border-color: #527a78; background: #234749; }
+[data-theme="dark"] .btn-remove:hover:not(:disabled) { color: #fff; border-color: #89c6b9; background: #315c5a; }
+[data-theme="dark"] .btn-remove:disabled { color: #a3c2bb; border-color: #527a78; }
+[data-theme="dark"] .save-note.is-error { color: #ffb5a8; }
+[data-theme="dark"] .retry-button { color: #9de3d5; }
 @media (max-width: 991.98px) {
   .tracker { min-height: 0; }
   .intro { min-height: 335px; padding: 42px; }
